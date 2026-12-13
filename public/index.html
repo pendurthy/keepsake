@@ -261,7 +261,7 @@ async function contribute(slug){
   }},'Add to the book');
   show(h('nav',{},brand()),
     h('section',{class:'cover'},h('img',{class:'sweet-img',src:'/themes/sweet-sixteen.png',alt:'Sweet sixteen'}),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
-    h('div',{class:'formcard'},...field('Your name',name),...field('Relationship (optional)',rel),...field('Your wish or moment',text),
+    h('div',{class:'formcard'},...field('Your name',name),...field('Relationship',rel),...field('A word for Medha',text),
       ...field('Photos or videos (optional, up to 32 MB each)',files),h('div',{class:'row'},btn),msg));
 }
 
@@ -607,7 +607,7 @@ async function contribute(slug){
   }},'Add to the book');
   show(h('nav',{},brand()),
     h('section',{class:'cover'},h('img',{class:'sweet-img',src:'/themes/sweet-sixteen.png',alt:'Sweet sixteen'}),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
-    h('div',{class:'formcard'},...field('Your name',name),...field('Relationship (optional)',rel),...field('Your wish or moment',text),
+    h('div',{class:'formcard'},...field('Your name',name),...field('Relationship',rel),...field('A word for Medha',text),
       ...field('Photos or videos (optional, up to 32 MB each)',files),h('div',{class:'row'},btn),msg));
 }
 
