@@ -116,7 +116,7 @@ app.post("/api/book/:slug/memories",
   (req, res, next) => {
     const u = getUser(req.params.slug);
     if (!u) return res.status(404).json({ error: "This book doesn’t exist." });
-    if (tooMany("m" + req.ip, 30, 36e5)) return res.status(429).json({ error: "Too many memories from this connection. Try again later." });
+    if (tooMany("m" + req.ip, 30, 36e5)) return res.status(429).json({ error: "Too many submissions from this connection. Try again later." });
     req.user = u; req.n = 0;
     req.memDir = path.join(userDir(u.id), "memories", crypto.randomBytes(8).toString("hex"));
     fs.mkdirSync(req.memDir, { recursive: true }); next();
