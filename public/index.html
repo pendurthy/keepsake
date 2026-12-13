@@ -37,6 +37,7 @@ p{margin:0 0 1em}
 .wrap{position:relative;z-index:1}
 .cover{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 10px 34px;margin-bottom:22px;position:relative}
 .cover .sweet{order:1;font:500 14px/1 var(--serif);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--accent)}
+.cover .sweet-img{order:1;display:block;width:min(100%,400px);height:auto;border-radius:14px;margin:0 auto 6px}
 .cover .num{order:2;font:400 clamp(5rem,19vw,8rem)/1 var(--display);color:var(--accent);margin:.12em 0 0}
 .cover .for{order:3;color:var(--mute);font:italic 400 18px/1.3 var(--serif);margin-top:.3em}
 .cover h1{order:4;margin:.1em 0 .15em}
@@ -80,7 +81,8 @@ body::before,body::after{content:none;position:fixed;z-index:0;pointer-events:no
 [data-theme=stripes] .cover::after{content:"\2665";position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#D3969F;font-size:15px}
 [data-theme=stripes] .cover .sweet{color:#2B2326;font:500 15px/1 "Playfair Display",Georgia,serif;letter-spacing:.45em;padding-left:.45em}
 [data-theme=stripes] .cover .num{font:700 clamp(6.5rem,26vw,10rem)/.85 "Playfair Display",Georgia,serif;color:#D79DA3}
-[data-theme=stripes] .cover h1{order:3;margin:-.62em 0 .1em;position:relative;color:#1D1A1B;text-shadow:0 0 8px rgba(255,255,255,.9)}
+[data-theme=stripes] .cover .sweet-img{width:min(100%,320px)}
+[data-theme=stripes] .cover h1{order:3;margin:.5em 0 .1em;position:relative;color:#1D1A1B;text-shadow:0 0 8px rgba(255,255,255,.9)}
 [data-theme=stripes] .cover .for{order:4}
 
 /* Blush botanical: peach watercolor edges, line-art flowers */
@@ -123,7 +125,7 @@ body::before,body::after{content:none;position:fixed;z-index:0;pointer-events:no
 [data-theme=script] body::after{content:"";top:0;right:0;bottom:0;width:min(14vw,96px);height:auto;aspect-ratio:auto;background:url(/themes/script-quilt.svg) repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
 [data-theme=script] .cover{padding:78px 6px 34px}
 [data-theme=script] .cover::before{content:"";position:absolute;left:-20px;right:-20px;top:8px;height:120px;background:url(/themes/swoosh.svg) center/100% 100% no-repeat;pointer-events:none}
-[data-theme=script] .cover .sweet,[data-theme=script] .cover .num{display:none}
+[data-theme=script] .cover .sweet,[data-theme=script] .cover .num,[data-theme=script] .cover .sweet-img{display:none}
 [data-theme=script] .cover .for{order:1;position:relative;z-index:2;color:#fff;font:400 clamp(2.3rem,9.5vw,3.5rem)/1.05 "Kaushan Script","Brush Script MT",cursive;text-shadow:0 1px 0 #C48F89,0 3px 6px rgba(150,90,84,.35);margin:0}
 [data-theme=script] .cover h1{order:2;text-transform:uppercase;font:700 var(--h1size)/.95 var(--display);letter-spacing:.02em;color:#B57F76;margin:-.22em 0 .08em;max-width:100%;overflow-wrap:anywhere}
 [data-theme=script] .cover .occ{color:#9A5F58}
@@ -219,7 +221,7 @@ function dashboard(me){
   drawExp();
   const list=me.memories.length?me.memories.map(mm=>card(mm,()=>{if(confirm('Remove this for good?'))api('/api/me/memories/'+mm.id,{method:'DELETE'}).then(home)})):[h('p',{class:'empty'},'Nothing here yet. Share your link and the first wish or moment will appear here.')];
   show(h('nav',{},brand(),exp,h('button',{class:'ghost',onclick:async()=>{await post('/api/logout');home()}},'Log out')),
-    h('section',{class:'cover'},h('div',{class:'sweet'},'Sweet'),h('div',{class:'num'},AGE),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},me.forName),me.occasion?h('div',{class:'occ'},me.occasion):'',me.intro?h('p',{},me.intro):''),
+    h('section',{class:'cover'},h('img',{class:'sweet-img',src:'/themes/sweet-sixteen.png',alt:'Sweet sixteen'}),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},me.forName),me.occasion?h('div',{class:'occ'},me.occasion):'',me.intro?h('p',{},me.intro):''),
     h('div',{class:'panel'},h('h3',{},'Share your link'),h('p',{class:'muted',style:'margin:0'},'Anyone with this link can add a wish or moment. Only you can read the book.'),box,shareRow),
     h('div',{class:'panel'},h('h3',{},'Choose a look'),h('p',{class:'muted',style:'margin:0'},'Friends see this look when they add to your book, and your exports use it too.'),
       picker(me.theme,k=>{me.theme=k;setTheme(k);api('/api/me/theme',{method:'PUT',body:JSON.stringify({theme:k})}).catch(()=>{})})),
@@ -241,7 +243,7 @@ function exportBtn(label,fn){
 async function contribute(slug){
   let book;try{book=await api('/api/book/'+slug)}catch(e){return show(h('p',{class:'empty'},e.message))}
   setTheme(book.theme);
-  const name=h('input',{type:'text'}),rel=h('input',{type:'text',placeholder:'e.g. Granddaughter, old friend'}),text=h('textarea',{placeholder:'Share a birthday wish, a favourite moment, a story, a few kind words…'});
+  const name=h('input',{type:'text'}),rel=h('input',{type:'text',placeholder:'e.g. Granddaughter, friend'}),text=h('textarea',{placeholder:'Share a birthday wish, a favourite moment, a story, a few kind words…'});
   const files=h('input',{type:'file',accept:'image/*,video/*',multiple:''});
   const msg=h('div',{class:'note'},'Only the book’s owner will see what you write.');
   const btn=h('button',{class:'pri',onclick:()=>{
@@ -258,8 +260,8 @@ async function contribute(slug){
     x.send(fd);
   }},'Add to the book');
   show(h('nav',{},brand()),
-    h('section',{class:'cover'},h('div',{class:'sweet'},'Sweet'),h('div',{class:'num'},AGE),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
-    h('div',{class:'formcard'},...field('Your name',name),...field('How you know them (optional)',rel),...field('Your wish or moment',text),
+    h('section',{class:'cover'},h('img',{class:'sweet-img',src:'/themes/sweet-sixteen.png',alt:'Sweet sixteen'}),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
+    h('div',{class:'formcard'},...field('Your name',name),...field('Relationship (optional)',rel),...field('Your wish or moment',text),
       ...field('Photos or videos (optional, up to 32 MB each)',files),h('div',{class:'row'},btn),msg));
 }
 
@@ -283,8 +285,9 @@ async function exportZip(me,say){
    `.cover{min-height:70vh;display:flex;flex-direction:column;justify-content:center}.entry{min-height:55vh}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{.cover,.entry{min-height:0;break-after:page;page-break-after:always}.entry:last-child{break-after:auto;page-break-after:auto}}`;
   for(const f of new Set([...css.matchAll(/\/themes\/([\w.-]+\.svg)/g)].map(m=>m[1]))){try{zip.file('themes/'+f,await (await fetch('/themes/'+f)).blob())}catch{}}
   css=css.replace(/url\(\/themes\//g,'url(themes/');
+  try{zip.file('themes/sweet-sixteen.png',await (await fetch('/themes/sweet-sixteen.png')).blob())}catch{}
   const fonts=document.getElementById('fontlink').href;
-  zip.file('index.html',`<!DOCTYPE html><html lang="en" data-theme="${esc(normTheme(me.theme))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(me.forName)} — Wishes and Moments</title><link href="${fonts}" rel="stylesheet"><style>${css}</style></head><body><div class="wrap"><section class="cover"><div class="sweet">Sweet</div><div class="num">${AGE}</div><div class="for">Wishes and moments for</div><h1>${esc(me.forName)}</h1>${me.occasion?'<div class="occ">'+esc(me.occasion)+'</div>':''}</section>${body}</div></body></html>`);
+  zip.file('index.html',`<!DOCTYPE html><html lang="en" data-theme="${esc(normTheme(me.theme))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(me.forName)} — Wishes and Moments</title><link href="${fonts}" rel="stylesheet"><style>${css}</style></head><body><div class="wrap"><section class="cover"><img class="sweet-img" src="themes/sweet-sixteen.png" alt="Sweet sixteen"><div class="for">Wishes and moments for</div><h1>${esc(me.forName)}</h1>${me.occasion?'<div class="occ">'+esc(me.occasion)+'</div>':''}</section>${body}</div></body></html>`);
   say('Zipping…');save(await zip.generateAsync({type:'blob'}),'wishes-and-moments.zip');
 }
 
@@ -339,9 +342,8 @@ async function exportPdf(me,say){
     d.setFont('times','bold');d.setTextColor(...p.num);d.setFontSize(64);const nm=d.splitTextToSize(me.forName.toUpperCase(),TW);d.text(nm,4,5.2,{align:'center'});
     if(me.occasion){d.setFont('times','normal');d.setTextColor(...p.acc);d.setFontSize(14);d.text(me.occasion,4,5.2+nm.length*.9+.1,{align:'center'})}
   }else{
-  d.setFont('times','normal');d.setTextColor(...p.ink);d.setFontSize(13);
-  try{d.text('SWEET',4,3.3,{align:'center',charSpace:.08})}catch{d.text('SWEET',4,3.3,{align:'center'})}
-  d.setFont('times','bold');d.setTextColor(...p.num);d.setFontSize(130);d.text(AGE,4,5,{align:'center'});
+  try{const si=await loadImg('/themes/sweet-sixteen.png'),sw=5,sh=sw*si.h/si.w;d.addImage(si.url,'JPEG',(8-sw)/2,4.9-sh,sw,sh)}catch{
+    d.setFont('times','bold');d.setTextColor(...p.num);d.setFontSize(130);d.text(AGE,4,5,{align:'center'})}
   d.setFont('times','italic');d.setTextColor(...p.mute);d.setFontSize(15);d.text('Wishes and moments for',4,5.65,{align:'center'});
   d.setFont('times','normal');d.setTextColor(...p.ink);d.setFontSize(34);const nm=d.splitTextToSize(me.forName,TW);d.text(nm,4,6.4,{align:'center'});
   if(me.occasion){d.setTextColor(...p.acc);d.setFontSize(13);d.text(me.occasion,4,6.4+nm.length*.5+.15,{align:'center'})}
@@ -392,6 +394,7 @@ p{margin:0 0 1em}
 .wrap{position:relative;z-index:1}
 .cover{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 10px 34px;margin-bottom:22px;position:relative}
 .cover .sweet{order:1;font:500 14px/1 var(--serif);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--accent)}
+.cover .sweet-img{order:1;display:block;width:min(100%,400px);height:auto;border-radius:14px;margin:0 auto 6px}
 .cover .num{order:2;font:400 clamp(5rem,19vw,8rem)/1 var(--display);color:var(--accent);margin:.12em 0 0}
 .cover .for{order:3;color:var(--mute);font:italic 400 18px/1.3 var(--serif);margin-top:.3em}
 .cover h1{order:4;margin:.1em 0 .15em}
@@ -435,7 +438,8 @@ body::before,body::after{content:none;position:fixed;z-index:0;pointer-events:no
 [data-theme=stripes] .cover::after{content:"\2665";position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#D3969F;font-size:15px}
 [data-theme=stripes] .cover .sweet{color:#2B2326;font:500 15px/1 "Playfair Display",Georgia,serif;letter-spacing:.45em;padding-left:.45em}
 [data-theme=stripes] .cover .num{font:700 clamp(6.5rem,26vw,10rem)/.85 "Playfair Display",Georgia,serif;color:#D79DA3}
-[data-theme=stripes] .cover h1{order:3;margin:-.62em 0 .1em;position:relative;color:#1D1A1B;text-shadow:0 0 8px rgba(255,255,255,.9)}
+[data-theme=stripes] .cover .sweet-img{width:min(100%,320px)}
+[data-theme=stripes] .cover h1{order:3;margin:.5em 0 .1em;position:relative;color:#1D1A1B;text-shadow:0 0 8px rgba(255,255,255,.9)}
 [data-theme=stripes] .cover .for{order:4}
 
 /* Blush botanical: peach watercolor edges, line-art flowers */
@@ -562,7 +566,7 @@ function dashboard(me){
   drawExp();
   const list=me.memories.length?me.memories.map(mm=>card(mm,()=>{if(confirm('Remove this for good?'))api('/api/me/memories/'+mm.id,{method:'DELETE'}).then(home)})):[h('p',{class:'empty'},'Nothing here yet. Share your link and the first wish or moment will appear here.')];
   show(h('nav',{},brand(),exp,h('button',{class:'ghost',onclick:async()=>{await post('/api/logout');home()}},'Log out')),
-    h('section',{class:'cover'},h('div',{class:'sweet'},'Sweet'),h('div',{class:'num'},AGE),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},me.forName),me.occasion?h('div',{class:'occ'},me.occasion):'',me.intro?h('p',{},me.intro):''),
+    h('section',{class:'cover'},h('img',{class:'sweet-img',src:'/themes/sweet-sixteen.png',alt:'Sweet sixteen'}),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},me.forName),me.occasion?h('div',{class:'occ'},me.occasion):'',me.intro?h('p',{},me.intro):''),
     h('div',{class:'panel'},h('h3',{},'Share your link'),h('p',{class:'muted',style:'margin:0'},'Anyone with this link can add a wish or moment. Only you can read the book.'),box,shareRow),
     h('div',{class:'panel'},h('h3',{},'Choose a look'),h('p',{class:'muted',style:'margin:0'},'Friends see this look when they add to your book, and your exports use it too.'),
       picker(me.theme,k=>{me.theme=k;setTheme(k);api('/api/me/theme',{method:'PUT',body:JSON.stringify({theme:k})}).catch(()=>{})})),
@@ -584,7 +588,7 @@ function exportBtn(label,fn){
 async function contribute(slug){
   let book;try{book=await api('/api/book/'+slug)}catch(e){return show(h('p',{class:'empty'},e.message))}
   setTheme(book.theme);
-  const name=h('input',{type:'text'}),rel=h('input',{type:'text',placeholder:'e.g. Granddaughter, old friend'}),text=h('textarea',{placeholder:'Share a birthday wish, a favourite moment, a story, a few kind words…'});
+  const name=h('input',{type:'text'}),rel=h('input',{type:'text',placeholder:'e.g. Granddaughter, friend'}),text=h('textarea',{placeholder:'Share a birthday wish, a favourite moment, a story, a few kind words…'});
   const files=h('input',{type:'file',accept:'image/*,video/*',multiple:''});
   const msg=h('div',{class:'note'},'Only the book’s owner will see what you write.');
   const btn=h('button',{class:'pri',onclick:()=>{
@@ -601,8 +605,8 @@ async function contribute(slug){
     x.send(fd);
   }},'Add to the book');
   show(h('nav',{},brand()),
-    h('section',{class:'cover'},h('div',{class:'sweet'},'Sweet'),h('div',{class:'num'},AGE),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
-    h('div',{class:'formcard'},...field('Your name',name),...field('How you know them (optional)',rel),...field('Your wish or moment',text),
+    h('section',{class:'cover'},h('img',{class:'sweet-img',src:'/themes/sweet-sixteen.png',alt:'Sweet sixteen'}),h('div',{class:'for'},'Wishes and moments for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
+    h('div',{class:'formcard'},...field('Your name',name),...field('Relationship (optional)',rel),...field('Your wish or moment',text),
       ...field('Photos or videos (optional, up to 32 MB each)',files),h('div',{class:'row'},btn),msg));
 }
 
@@ -626,8 +630,9 @@ async function exportZip(me,say){
    `.cover{min-height:70vh;display:flex;flex-direction:column;justify-content:center}.entry{min-height:55vh}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{.cover,.entry{min-height:0;break-after:page;page-break-after:always}.entry:last-child{break-after:auto;page-break-after:auto}}`;
   for(const f of new Set([...css.matchAll(/\/themes\/([\w.-]+\.svg)/g)].map(m=>m[1]))){try{zip.file('themes/'+f,await (await fetch('/themes/'+f)).blob())}catch{}}
   css=css.replace(/url\(\/themes\//g,'url(themes/');
+  try{zip.file('themes/sweet-sixteen.png',await (await fetch('/themes/sweet-sixteen.png')).blob())}catch{}
   const fonts=document.getElementById('fontlink').href;
-  zip.file('index.html',`<!DOCTYPE html><html lang="en" data-theme="${esc(normTheme(me.theme))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(me.forName)} — Wishes and Moments</title><link href="${fonts}" rel="stylesheet"><style>${css}</style></head><body><div class="wrap"><section class="cover"><div class="sweet">Sweet</div><div class="num">${AGE}</div><div class="for">Wishes and moments for</div><h1>${esc(me.forName)}</h1>${me.occasion?'<div class="occ">'+esc(me.occasion)+'</div>':''}</section>${body}</div></body></html>`);
+  zip.file('index.html',`<!DOCTYPE html><html lang="en" data-theme="${esc(normTheme(me.theme))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(me.forName)} — Wishes and Moments</title><link href="${fonts}" rel="stylesheet"><style>${css}</style></head><body><div class="wrap"><section class="cover"><img class="sweet-img" src="themes/sweet-sixteen.png" alt="Sweet sixteen"><div class="for">Wishes and moments for</div><h1>${esc(me.forName)}</h1>${me.occasion?'<div class="occ">'+esc(me.occasion)+'</div>':''}</section>${body}</div></body></html>`);
   say('Zipping…');save(await zip.generateAsync({type:'blob'}),'wishes-and-moments.zip');
 }
 
