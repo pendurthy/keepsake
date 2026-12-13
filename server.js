@@ -12,9 +12,9 @@ const secretFile = path.join(DATA, "secret.txt");
 if (!fs.existsSync(secretFile)) fs.writeFileSync(secretFile, crypto.randomBytes(32).toString("hex"), { mode: 0o600 });
 const SECRET = process.env.SESSION_SECRET || fs.readFileSync(secretFile, "utf8").trim();
 
-const THEMES = ["stripes", "botanical", "poppy", "blossom", "confetti"];
+const THEMES = ["script", "stripes", "botanical", "poppy", "blossom", "confetti"];
 const LEGACY = { pink: "stripes", floral: "poppy", gold: "confetti", sage: "blossom" };
-const norm = (t) => (THEMES.includes(t) ? t : LEGACY[t] || "stripes");
+const norm = (t) => (THEMES.includes(t) ? t : LEGACY[t] || "script");
 const ID = /^[a-f0-9]{16}$/, FILE = /^\w[\w.-]*$/;
 const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } };
 const userDir = (id) => path.join(USERS, id);
@@ -58,7 +58,7 @@ app.post("/api/signup", (req, res) => {
   fs.mkdirSync(path.join(userDir(id), "memories"), { recursive: true });
   fs.writeFileSync(path.join(userDir(id), "account.json"), JSON.stringify({
     id, email: e, salt, hash: hash(String(password), salt), forName: String(forName).trim().slice(0, 120),
-    occasion: String(occasion || "").slice(0, 160), intro: String(intro || "").slice(0, 600), theme: THEMES.includes(theme) ? theme : "stripes", createdAt: Date.now(),
+    occasion: String(occasion || "").slice(0, 160), intro: String(intro || "").slice(0, 600), theme: THEMES.includes(theme) ? theme : "script", createdAt: Date.now(),
   }, null, 2));
   byEmail.set(e, id); startSession(req, res, id); res.json({ ok: true });
 });
