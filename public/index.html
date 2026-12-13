@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#EEF1EC">
-<title>Keepsake — Memories &amp; Wishes</title>
+<title>Keepsake — Wishes &amp; Memories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@ async function api(url,opt={}){
 const post=(u,b)=>api(u,{method:'POST',body:JSON.stringify(b)});
 const field=(label,el)=>[h('label',{},label),el];
 const brand=()=>h('span',{class:'brand'},'Keepsake');
-const countText=n=>n===1?'1 memory or wish':n+' memories & wishes';
+const countText=n=>n===1?'1 wish or memory':n+' wishes & memories';
 
 /* ---------- routing ---------- */
 const m=location.pathname.match(/^\/b\/([a-f0-9]{16})/);
@@ -112,8 +112,8 @@ function landing(mode){
   }},signup?'Create my book':'Log in');
   f.intro=h('textarea',{placeholder:'A few words to invite people to write…'});f.intro.style.minHeight='96px';
   show(h('nav',{},brand()),
-    h('h1',{},'Collect memories and wishes from everyone who loves them.'),
-    h('p',{class:'lede'},'Create a book, share one link, and friends add their memories, wishes, photos and videos — no account needed for them. Everything lands in your private book, ready to export as a PDF or a web page.'),
+    h('h1',{},'Collect wishes and memories from everyone who loves them.'),
+    h('p',{class:'lede'},'Create a book, share one link, and friends add their wishes, memories, photos and videos — no account needed for them. Everything lands in your private book, ready to export as a PDF or a web page.'),
     h('div',{class:'seg'},h('button',{class:signup?'on':'',onclick:()=>landing('signup')},'New book'),h('button',{class:signup?'':'on',onclick:()=>landing('login')},'Log in')),
     ...(signup?[...field('Who is the book for?',inp('forName','text','e.g. Grandma Rose')),...field('Occasion (optional)',inp('occasion','text','e.g. Her seventieth birthday')),...field('A note to your friends (optional)',f.intro)]:[]),
     ...field('Your email',inp('email','email')),...field(signup?'Choose a password (8+ characters)':'Password',inp('password','password')),
@@ -123,21 +123,21 @@ function landing(mode){
 /* ---------- dashboard ---------- */
 function dashboard(me){
   const link=location.origin+'/b/'+me.id;
-  const msg=`Add a memory or wish${me.forName?' for '+me.forName:''}, with photos or videos if you like: ${link}`;
+  const msg=`Add a wish or memory${me.forName?' for '+me.forName:''}, with photos or videos if you like: ${link}`;
   const box=h('input',{readonly:'',value:link,'aria-label':'Share link',onfocus:e=>e.target.select()});
   const copy=h('button',{class:'pri',onclick:async()=>{try{await navigator.clipboard.writeText(link)}catch{box.select();document.execCommand('copy')}copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy link',2000)}},'Copy link');
   const shareRow=h('div',{class:'row'},copy,
-    navigator.share?h('button',{onclick:()=>navigator.share({title:'Memories & Wishes',text:msg,url:link}).catch(()=>{})},'Share…'):'',
+    navigator.share?h('button',{onclick:()=>navigator.share({title:'Wishes & Memories',text:msg,url:link}).catch(()=>{})},'Share…'):'',
     h('a',{class:'btn',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent(msg)},'WhatsApp'),
-    h('a',{class:'btn',href:'mailto:?subject='+encodeURIComponent('Add a memory or wish'+(me.forName?' for '+me.forName:''))+'&body='+encodeURIComponent(msg)},'Email'));
+    h('a',{class:'btn',href:'mailto:?subject='+encodeURIComponent('Add a wish or memory'+(me.forName?' for '+me.forName:''))+'&body='+encodeURIComponent(msg)},'Email'));
   const exp=h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'});let open=false;
   const drawExp=()=>{exp.replaceChildren(h('button',{class:open?'pri':'',onclick:()=>{open=!open;drawExp()}},'Export '+(open?'▴':'▾')),
     ...(open&&me.memories.length?[exportBtn('PDF',s=>exportPdf(me,s)),exportBtn('HTML + files (.zip)',s=>exportZip(me,s))]:[]))};
   drawExp();
-  const list=me.memories.length?me.memories.map(mm=>card(mm,()=>{if(confirm('Remove this for good?'))api('/api/me/memories/'+mm.id,{method:'DELETE'}).then(home)})):[h('p',{class:'empty'},'Nothing here yet. Share your link and the first memory or wish will appear here.')];
+  const list=me.memories.length?me.memories.map(mm=>card(mm,()=>{if(confirm('Remove this for good?'))api('/api/me/memories/'+mm.id,{method:'DELETE'}).then(home)})):[h('p',{class:'empty'},'Nothing here yet. Share your link and the first wish or memory will appear here.')];
   show(h('nav',{},brand(),exp,h('button',{class:'ghost',onclick:async()=>{await post('/api/logout');home()}},'Log out')),
-    h('section',{class:'cover'},h('div',{class:'for'},'Memories & wishes for'),h('h1',{},me.forName),me.occasion?h('div',{class:'occ'},me.occasion):'',me.intro?h('p',{},me.intro):''),
-    h('div',{class:'panel'},h('h3',{},'Share your link'),h('p',{class:'muted',style:'margin:0'},'Anyone with this link can add a memory or wish. Only you can read the book.'),box,shareRow),
+    h('section',{class:'cover'},h('div',{class:'for'},'Wishes & memories for'),h('h1',{},me.forName),me.occasion?h('div',{class:'occ'},me.occasion):'',me.intro?h('p',{},me.intro):''),
+    h('div',{class:'panel'},h('h3',{},'Share your link'),h('p',{class:'muted',style:'margin:0'},'Anyone with this link can add a wish or memory. Only you can read the book.'),box,shareRow),
     h('h2',{},countText(me.memories.length)),...list);
 }
 function card(mm,onDelete){
@@ -152,10 +152,10 @@ function exportBtn(label,fn){
   return b;
 }
 
-/* ---------- the shared link: add a memory or wish ---------- */
+/* ---------- the shared link: add a wish or memory ---------- */
 async function contribute(slug){
   let book;try{book=await api('/api/book/'+slug)}catch(e){return show(h('p',{class:'empty'},e.message))}
-  const name=h('input',{type:'text'}),rel=h('input',{type:'text',placeholder:'e.g. Granddaughter, old friend'}),text=h('textarea',{placeholder:'Share a memory, a wish, a story, a few kind words…'});
+  const name=h('input',{type:'text'}),rel=h('input',{type:'text',placeholder:'e.g. Granddaughter, old friend'}),text=h('textarea',{placeholder:'Share a wish, a memory, a story, a few kind words…'});
   const files=h('input',{type:'file',accept:'image/*,video/*',multiple:''});
   const msg=h('div',{class:'note'},'Only the book’s owner will see what you write.');
   const btn=h('button',{class:'pri',onclick:()=>{
@@ -166,14 +166,14 @@ async function contribute(slug){
     const x=new XMLHttpRequest();x.open('POST','/api/book/'+slug+'/memories');
     x.upload.onprogress=e=>{if(e.lengthComputable)msg.textContent='Sending… '+Math.round(e.loaded/e.total*100)+'%'};
     x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch{}
-      if(x.status===200)show(h('nav',{},brand()),h('div',{class:'thanks'},h('h1',{},'Thank you.'),h('p',{class:'lede',style:'margin:0 auto 24px'},'Your memory or wish is now in '+book.forName+'’s book.'),h('a',{class:'btn pri',href:location.href},'Add another')));
+      if(x.status===200)show(h('nav',{},brand()),h('div',{class:'thanks'},h('h1',{},'Thank you.'),h('p',{class:'lede',style:'margin:0 auto 24px'},'Your wish or memory is now in '+book.forName+'’s book.'),h('a',{class:'btn pri',href:location.href},'Add another')));
       else{msg.textContent=d.error||'Something went wrong.';btn.disabled=false}};
     x.onerror=()=>{msg.textContent='Network error. Please try again.';btn.disabled=false};
     x.send(fd);
   }},'Add to the book');
   show(h('nav',{},brand()),
-    h('section',{class:'cover'},h('div',{class:'for'},'Memories & wishes for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
-    ...field('Your name',name),...field('How you know them (optional)',rel),...field('Your memory or wish',text),
+    h('section',{class:'cover'},h('div',{class:'for'},'Wishes & memories for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
+    ...field('Your name',name),...field('How you know them (optional)',rel),...field('Your wish or memory',text),
     ...field('Photos or videos (optional, up to 32 MB each)',files),h('div',{class:'row'},btn),msg);
 }
 
@@ -194,8 +194,8 @@ async function exportZip(me,say){
     body+=`<article>${med?`<div class="m">${med}</div>`:''}<p>${esc(mm.text)}</p><div class="who"><b>${esc(mm.name)}</b>${mm.relation?'<span>'+esc(mm.relation)+'</span>':''}</div></article>`;
   }
   const css=`body{margin:0;background:#EEF1EC;color:#1F2B27;font:18px/1.75 Fraunces,Georgia,serif}main{max-width:680px;margin:0 auto;padding:40px 20px}header{text-align:center;padding:60px 20px;background:#E1E8E0;border-radius:26px;min-height:70vh;display:flex;flex-direction:column;justify-content:center;margin-bottom:40px;break-after:page;page-break-after:always}header small{font-style:italic;color:#5E6D66;font-size:19px}header .occ{color:#4F7466;font:600 16px system-ui,sans-serif}h1{font-weight:400;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.12;margin:.2em 0}article{background:#FAFBF8;border:1px solid #D3DBD2;border-radius:20px;padding:30px;margin-bottom:24px;min-height:50vh;break-after:page;page-break-after:always;break-inside:avoid}article:last-child{break-after:auto;page-break-after:auto}article p{white-space:pre-wrap;margin:0}.m{display:grid;gap:10px;margin-bottom:20px}.m img,.m video{width:100%;border-radius:12px}.who{display:flex;gap:10px;align-items:baseline;margin-top:20px;font:16px system-ui,sans-serif}.who span{color:#5E6D66;font-size:14px}@media print{body{background:#fff}header,article{min-height:0;border:0;border-radius:0}header{background:none;padding:3in 0}}`;
-  zip.file('index.html',`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(me.forName)} — Memories &amp; Wishes</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet"><style>${css}</style></head><body><main><header><small>Memories &amp; wishes for</small><h1>${esc(me.forName)}</h1><div class="occ">${esc(me.occasion||'')}</div></header>${body}</main></body></html>`);
-  say('Zipping…');save(await zip.generateAsync({type:'blob'}),'memories-and-wishes.zip');
+  zip.file('index.html',`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(me.forName)} — Wishes &amp; Memories</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet"><style>${css}</style></head><body><main><header><small>Wishes &amp; memories for</small><h1>${esc(me.forName)}</h1><div class="occ">${esc(me.occasion||'')}</div></header>${body}</main></body></html>`);
+  say('Zipping…');save(await zip.generateAsync({type:'blob'}),'wishes-and-memories.zip');
 }
 
 function loadImg(url){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{
@@ -205,7 +205,7 @@ function loadImg(url){return new Promise((res,rej)=>{const i=new Image();i.onloa
 async function exportPdf(me,say){
   const d=new jspdf.jsPDF({unit:'in',format:[8,10]}),M=.9,TW=6.2,BOT=10-M;
   const INK=[31,43,39],MUTE=[94,109,102],MOSS=[79,116,102];
-  d.setFont('times','normal');d.setTextColor(...MUTE);d.setFontSize(14);d.text('Memories & wishes for',4,3.7,{align:'center'});
+  d.setFont('times','normal');d.setTextColor(...MUTE);d.setFontSize(14);d.text('Wishes & memories for',4,3.7,{align:'center'});
   d.setTextColor(...INK);d.setFontSize(34);const t=d.splitTextToSize(me.forName,TW);d.text(t,4,4.5,{align:'center'});
   let cy=4.5+t.length*.5;
   d.setDrawColor(...MOSS);d.setLineWidth(.015);d.line(3.6,cy,4.4,cy);
@@ -225,7 +225,7 @@ async function exportPdf(me,say){
     d.setFontSize(12);d.setTextColor(...INK);d.text(mm.name,M,y);
     if(mm.relation){d.setFontSize(10);d.setTextColor(...MUTE);d.text(mm.relation,M,y+.22)}
   }
-  say('Saving…');save(d.output('blob'),'memories-and-wishes.pdf');
+  say('Saving…');save(d.output('blob'),'wishes-and-memories.pdf');
 }
 </script>
 </body>
