@@ -12,6 +12,7 @@ const secretFile = path.join(DATA, "secret.txt");
 if (!fs.existsSync(secretFile)) fs.writeFileSync(secretFile, crypto.randomBytes(32).toString("hex"), { mode: 0o600 });
 const SECRET = process.env.SESSION_SECRET || fs.readFileSync(secretFile, "utf8").trim();
 
+const THEMES = ["pink", "floral", "gold", "sage"];
 const ID = /^[a-f0-9]{16}$/, FILE = /^\w[\w.-]*$/;
 const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } };
 const userDir = (id) => path.join(USERS, id);
@@ -46,7 +47,7 @@ app.use(express.json({ limit: "100kb" }));
 // ---- accounts ----
 app.post("/api/signup", (req, res) => {
   if (tooMany("s" + req.ip, 10, 36e5)) return res.status(429).json({ error: "Too many attempts. Try again later." });
-  const { email, password, forName, occasion, intro } = req.body || {};
+  const { email, password, forName, occasion, intro, theme } = req.body || {};
   const e = String(email || "").trim().toLowerCase();
   if (!/^\S+@\S+\.\S+$/.test(e) || String(password || "").length < 8 || !String(forName || "").trim())
     return res.status(400).json({ error: "Enter a valid email, a password of 8+ characters, and who the book is for." });
@@ -55,7 +56,7 @@ app.post("/api/signup", (req, res) => {
   fs.mkdirSync(path.join(userDir(id), "memories"), { recursive: true });
   fs.writeFileSync(path.join(userDir(id), "account.json"), JSON.stringify({
     id, email: e, salt, hash: hash(String(password), salt), forName: String(forName).trim().slice(0, 120),
-    occasion: String(occasion || "").slice(0, 160), intro: String(intro || "").slice(0, 600), createdAt: Date.now(),
+    occasion: String(occasion || "").slice(0, 160), intro: String(intro || "").slice(0, 600), theme: THEMES.includes(theme) ? theme : "pink", createdAt: Date.now(),
   }, null, 2));
   byEmail.set(e, id); startSession(req, res, id); res.json({ ok: true });
 });
@@ -80,7 +81,14 @@ function listMemories(u) {
 }
 app.get("/api/me", auth, (req, res) => {
   const { id, email, forName, occasion, intro } = req.user;
-  res.json({ id, email, forName, occasion, intro, memories: listMemories(req.user) });
+  res.json({ id, email, forName, occasion, intro, theme: req.user.theme || "sage", memories: listMemories(req.user) });
+});
+app.put("/api/me/theme", auth, (req, res) => {
+  const t = (req.body || {}).theme;
+  if (!THEMES.includes(t)) return res.status(400).json({ error: "Unknown look." });
+  const u = { ...req.user, theme: t };
+  fs.writeFileSync(path.join(userDir(u.id), "account.json"), JSON.stringify(u, null, 2));
+  res.json({ ok: true });
 });
 app.delete("/api/me/memories/:mid", auth, (req, res) => {
   if (!ID.test(req.params.mid)) return res.sendStatus(404);
@@ -100,7 +108,7 @@ app.get("/media/:uid/:mid/:file", auth, (req, res) => {
 app.get("/api/book/:slug", (req, res) => {
   const u = getUser(req.params.slug);
   if (!u) return res.status(404).json({ error: "This book doesn’t exist." });
-  res.json({ forName: u.forName, occasion: u.occasion, intro: u.intro });
+  res.json({ forName: u.forName, occasion: u.occasion, intro: u.intro, theme: u.theme || "sage" });
 });
 
 const upload = multer({

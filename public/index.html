@@ -1,58 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="pink">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#EEF1EC">
-<title>Keepsake — Wishes &amp; Memories</title>
+<meta name="theme-color" content="#FCEFF2">
+<title>Keepsake — Wishes and Moments</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap" rel="stylesheet">
+<link id="fontlink" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<style>
-:root{
-  --bg:#EEF1EC;--paper:#FAFBF8;--tint:#E1E8E0;--ink:#1F2B27;--mute:#5E6D66;--line:#D3DBD2;--moss:#4F7466;--on:#fff;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root{--bg:#111816;--paper:#18211e;--tint:#1d2824;--ink:#E3EAE5;--mute:#97A69E;--line:#2a3733;--moss:#8DB09E;--on:#10201a;color-scheme:dark}}
+<style id="base">
+:root{--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--display:var(--serif);--h1size:clamp(2.1rem,6.2vw,3.3rem)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 .wrap{max-width:680px;margin:0 auto;padding:22px 20px 90px}
-:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
-
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:34px}
 nav .brand{font:italic 400 24px/1 var(--serif);margin-right:auto;color:var(--ink)}
-
 button,.btn{font:500 14px/1 var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:11px 18px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .15s,border-color .15s}
-button:hover,.btn:hover{border-color:var(--moss)}
-button.pri,.btn.pri{background:var(--moss);border-color:var(--moss);color:var(--on)}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.pri,.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on)}
 button.pri:hover,.btn.pri:hover{filter:brightness(1.07)}
 button.ghost{background:transparent;color:var(--mute)}
 button.link{border:0;background:none;padding:6px 2px;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 button:disabled{opacity:.55;cursor:default}
 @media (prefers-reduced-motion:reduce){button,.btn{transition:none}}
-
-h1{font:400 clamp(2.1rem,6.2vw,3.3rem)/1.13 var(--serif);letter-spacing:-.01em;margin:.25em 0 .35em}
+h1{font:400 var(--h1size)/1.13 var(--display);letter-spacing:-.005em;margin:.25em 0 .35em}
 h2{font:400 1.55rem/1.25 var(--serif);margin:42px 0 16px}
 p{margin:0 0 1em}
 .lede{font-size:18px;color:var(--mute);max-width:34em}
 .muted{color:var(--mute)}
-
 .seg{display:inline-flex;background:var(--tint);border-radius:999px;padding:4px;margin:26px 0 8px;gap:2px}
 .seg button{border:0;background:transparent;color:var(--mute)}
 .seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-
-.cover{background:var(--tint);border-radius:26px;padding:54px 30px 50px;text-align:center;margin-bottom:26px;background-image:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--moss) 14%,transparent),transparent 70%)}
+.cover{background:var(--tint);border-radius:26px;padding:54px 30px 50px;text-align:center;margin-bottom:26px}
 .cover .for{color:var(--mute);font:italic 400 18px/1.3 var(--serif)}
 .cover h1{margin:.15em 0 .2em}
-.cover .occ{color:var(--moss);font-weight:600}
+.cover .occ{color:var(--accent);font-weight:600}
 .cover p{color:var(--mute);max-width:30em;margin:18px auto 0}
-
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:10px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:14px}
 .panel h3{font:400 1.2rem/1.3 var(--serif);margin:0 0 4px}
 .panel input{width:100%;margin:12px 0 4px}
-
 .entry{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:20px}
 .media{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:20px}
 .media img,.media video{width:100%;max-height:460px;object-fit:cover;border-radius:12px;background:var(--tint)}
@@ -62,16 +51,49 @@ p{margin:0 0 1em}
 .entry .who b{font-weight:600}
 .entry .who span{color:var(--mute);font-size:14px}
 .entry .acts{margin-top:10px;display:flex;justify-content:flex-end}
-
 label{display:block;font-size:14px;font-weight:500;color:var(--mute);margin:20px 0 7px}
 input[type=text],input[type=email],input[type=password],textarea,.panel input{font:16px var(--sans);width:100%;padding:13px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px}
 input[type=file]{font:14px var(--sans);color:var(--mute);width:100%}
 textarea{min-height:170px;resize:vertical;font:17px/1.6 var(--serif)}
-input:focus,textarea:focus{outline:2px solid var(--moss);outline-offset:1px;border-color:transparent}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .note{font-size:14px;color:var(--mute);margin-top:14px;min-height:1.4em}
 .empty{text-align:center;color:var(--mute);padding:44px 10px;font:italic 400 18px/1.5 var(--serif)}
 .thanks{text-align:center;padding:50px 0}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-top:12px}
+.tcard{border-radius:16px;padding:8px 8px 10px;text-align:left;font-size:13px;line-height:1.3}
+.tcard .sw{display:block;height:40px;border-radius:10px;margin-bottom:8px}
+.tcard.on{border:2px solid var(--accent);padding:7px 7px 9px}
+</style>
+<style id="themes">
+:root,[data-theme=sage]{--bg:#EEF1EC;--paper:#FAFBF8;--tint:#E1E8E0;--ink:#1F2B27;--mute:#5E6D66;--line:#D3DBD2;--accent:#4F7466;--on:#fff}
+@media (prefers-color-scheme:dark){[data-theme=sage]{--bg:#111816;--paper:#18211e;--tint:#1d2824;--ink:#E3EAE5;--mute:#97A69E;--line:#2a3733;--accent:#8DB09E;--on:#10201a;color-scheme:dark}}
+[data-theme=sage] .cover{background-image:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%)}
+
+/* Baby pink */
+[data-theme=pink]{--bg:#FCEFF2;--paper:#FFFBFC;--tint:#F8DCE3;--ink:#4B3A41;--mute:#7A6670;--line:#F0D3DB;--accent:#B85A77;--on:#fff}
+[data-theme=pink] .cover{background:radial-gradient(70% 90% at 12% 8%,#F7C3D1,transparent 65%),radial-gradient(60% 80% at 92% 92%,#FAD3DC,transparent 62%),#FDE6EB}
+
+/* Watercolor florals: blush wash on sage linen, leafy vines */
+[data-theme=floral]{--bg:#DCE6D8;--paper:#FFFAF8;--tint:#F9E3DE;--ink:#4A3D40;--mute:#6C5A5F;--line:#EBCFC9;--accent:#587A58;--on:#fff;--display:"Pinyon Script","Snell Roundhand",cursive;--h1size:clamp(3rem,10vw,4.6rem)}
+[data-theme=floral] .cover{border-radius:14px;padding:58px 88px 54px;box-shadow:0 12px 30px rgba(70,95,70,.2);background:
+ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 400'><path d='M30 400C10 330 55 270 28 200S45 80 25 0' fill='none' stroke='%237C9C78' stroke-width='2.2'/><g fill='%238FB08A'><ellipse cx='48' cy='345' rx='16' ry='6' transform='rotate(-35 48 345)'/><ellipse cx='14' cy='300' rx='15' ry='5.5' transform='rotate(30 14 300)'/><ellipse cx='52' cy='240' rx='17' ry='6' transform='rotate(-25 52 240)'/><ellipse cx='12' cy='170' rx='15' ry='5.5' transform='rotate(35 12 170)'/><ellipse cx='46' cy='120' rx='16' ry='6' transform='rotate(-30 46 120)'/><ellipse cx='14' cy='55' rx='14' ry='5' transform='rotate(30 14 55)'/></g><g fill='%23fff' stroke='%23E6D6CC'><circle cx='62' cy='300' r='8'/><circle cx='20' cy='255' r='7'/><circle cx='58' cy='170' r='8'/><circle cx='22' cy='100' r='7'/></g><g fill='%23E8C84A'><circle cx='62' cy='300' r='2.2'/><circle cx='20' cy='255' r='2'/><circle cx='58' cy='170' r='2.2'/><circle cx='22' cy='100' r='2'/></g></svg>") left center/auto 100% no-repeat,
+ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 400'><g transform='translate(100 0) scale(-1 1)'><path d='M30 400C10 330 55 270 28 200S45 80 25 0' fill='none' stroke='%237C9C78' stroke-width='2.2'/><g fill='%238FB08A'><ellipse cx='48' cy='345' rx='16' ry='6' transform='rotate(-35 48 345)'/><ellipse cx='14' cy='300' rx='15' ry='5.5' transform='rotate(30 14 300)'/><ellipse cx='52' cy='240' rx='17' ry='6' transform='rotate(-25 52 240)'/><ellipse cx='12' cy='170' rx='15' ry='5.5' transform='rotate(35 12 170)'/><ellipse cx='46' cy='120' rx='16' ry='6' transform='rotate(-30 46 120)'/><ellipse cx='14' cy='55' rx='14' ry='5' transform='rotate(30 14 55)'/></g><g fill='%23fff' stroke='%23E6D6CC'><circle cx='62' cy='300' r='8'/><circle cx='20' cy='255' r='7'/><circle cx='58' cy='170' r='8'/><circle cx='22' cy='100' r='7'/></g><g fill='%23E8C84A'><circle cx='62' cy='300' r='2.2'/><circle cx='20' cy='255' r='2'/><circle cx='58' cy='170' r='2.2'/><circle cx='22' cy='100' r='2'/></g></g></svg>") right center/auto 100% no-repeat,
+ radial-gradient(60% 55% at 22% 18%,rgba(240,168,160,.55),transparent 70%),radial-gradient(55% 50% at 82% 38%,rgba(247,200,180,.5),transparent 70%),radial-gradient(65% 55% at 30% 95%,rgba(240,176,172,.5),transparent 70%),#FFF7F4}
+[data-theme=floral] .cover .for,[data-theme=floral] .cover .occ{font:500 12px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+[data-theme=floral] .cover .for{color:var(--mute)}
+[data-theme=floral] .cover h1{margin:.1em 0 .15em}
+[data-theme=floral] .entry{border-radius:14px}
+@media (max-width:520px){[data-theme=floral] .cover{padding:50px 58px 46px}}
+
+/* Birthday gold: grey kraft cover with gold-foil stars */
+[data-theme=gold]{--bg:#E8E6E1;--paper:#F7F6F2;--tint:#D9D7D0;--ink:#2E2E2B;--mute:#65645E;--line:#CFCDC5;--accent:#BC953C;--on:#1F1A0C;--display:"Cormorant Garamond",Georgia,serif;--h1size:clamp(2.7rem,8.5vw,4.2rem)}
+[data-theme=gold] .cover{border-radius:10px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 400' fill='none' stroke='%23E2C26E' stroke-width='1.2' stroke-linejoin='round'><defs><polygon id='s' vector-effect='non-scaling-stroke' points='12,1.5 14.8,8.4 22.2,9 16.5,13.8 18.4,21 12,17 5.6,21 7.5,13.8 1.8,9 9.2,8.4'/></defs><use href='%23s' transform='translate(70 250) scale(2.2) rotate(-12 12 12)'/><use href='%23s' transform='translate(130 190) scale(1.4) rotate(10 12 12)'/><use href='%23s' transform='translate(60 320) scale(1.3)'/><use href='%23s' transform='translate(190 300) scale(1.8) rotate(15 12 12)'/><use href='%23s' transform='translate(120 95) scale(1.2) rotate(-10 12 12)'/><use href='%23s' transform='translate(95 40)'/><use href='%23s' transform='translate(400 50) scale(2.3) rotate(12 12 12)'/><use href='%23s' transform='translate(445 140) scale(1.4)'/><use href='%23s' transform='translate(350 95) scale(1.3) rotate(-15 12 12)'/><use href='%23s' transform='translate(420 250) scale(1.8) rotate(8 12 12)'/><use href='%23s' transform='translate(360 320) scale(1.3)'/><use href='%23s' transform='translate(450 330) scale(1.1) rotate(-20 12 12)'/><use href='%23s' transform='translate(250 25) scale(1.1) rotate(10 12 12)'/><use href='%23s' transform='translate(300 350)'/></svg>") center/cover no-repeat,#74746C}
+[data-theme=gold] .cover .for{color:#EADFB9;font:italic 500 22px/1.3 var(--display)}
+[data-theme=gold] .cover h1{color:#EBD07F}
+[data-theme=gold] .cover .occ{color:#EBD07F}
+[data-theme=gold] .cover p{color:#E8E3D3}
+[data-theme=gold] .entry{border-radius:12px}
 </style>
 </head>
 <body>
@@ -89,15 +111,36 @@ async function api(url,opt={}){
 const post=(u,b)=>api(u,{method:'POST',body:JSON.stringify(b)});
 const field=(label,el)=>[h('label',{},label),el];
 const brand=()=>h('span',{class:'brand'},'Keepsake');
-const countText=n=>n===1?'1 wish or memory':n+' wishes & memories';
+const countText=n=>n===1?'1 wish or moment':n+' wishes and moments';
+
+/* ---------- looks ---------- */
+const THEMES={
+  pink:{name:'Baby pink',sw:'linear-gradient(135deg,#FDE6EB,#F2A9BC)',bar:'#FCEFF2'},
+  floral:{name:'Watercolor florals',sw:'linear-gradient(120deg,#8FB08A 0,#F6C9C1 30%,#FFF7F4 60%,#F6C9C1 85%)',bar:'#DCE6D8'},
+  gold:{name:'Birthday gold',sw:'linear-gradient(135deg,#74746C 55%,#E2C26E)',bar:'#E8E6E1'},
+  sage:{name:'Calm sage',sw:'linear-gradient(135deg,#E1E8E0,#4F7466)',bar:'#EEF1EC'},
+};
+function setTheme(t){
+  if(!THEMES[t])t='sage';
+  document.documentElement.dataset.theme=t;
+  document.querySelector('meta[name=theme-color]').content=THEMES[t].bar;
+}
+function picker(current,onPick){
+  const wrap=h('div',{class:'themes',role:'radiogroup','aria-label':'Choose a look'});
+  const draw=cur=>wrap.replaceChildren(...Object.entries(THEMES).map(([k,t])=>
+    h('button',{type:'button',class:'tcard'+(k===cur?' on':''),role:'radio','aria-checked':String(k===cur),onclick:()=>{draw(k);onPick(k)}},
+      h('span',{class:'sw',style:'background:'+t.sw}),t.name)));
+  draw(current);return wrap;
+}
 
 /* ---------- routing ---------- */
 const m=location.pathname.match(/^\/b\/([a-f0-9]{16})/);
+let chosen='pink';
 m?contribute(m[1]):home();
 
 /* ---------- home: sign in or dashboard ---------- */
 async function home(){
-  try{dashboard(await api('/api/me'))}catch(e){e.status===401?landing('signup'):show(h('p',{class:'empty'},e.message))}
+  try{dashboard(await api('/api/me'))}catch(e){if(e.status===401){setTheme(chosen);landing('signup')}else show(h('p',{class:'empty'},e.message))}
 }
 function landing(mode){
   const f={};const inp=(k,t='text',ph='')=>f[k]=h('input',{type:t,placeholder:ph});
@@ -106,38 +149,42 @@ function landing(mode){
   const go=h('button',{class:'pri',onclick:async()=>{
     go.disabled=true;err.textContent='';
     try{
-      const body=Object.fromEntries(Object.entries(f).map(([k,el])=>[k,el.value]));
+      const body=Object.fromEntries(Object.entries(f).map(([k,el])=>[k,el.value]));body.theme=chosen;
       await post(signup?'/api/signup':'/api/login',body);home();
     }catch(e){err.textContent=e.message;go.disabled=false}
   }},signup?'Create my book':'Log in');
   f.intro=h('textarea',{placeholder:'A few words to invite people to write…'});f.intro.style.minHeight='96px';
   show(h('nav',{},brand()),
-    h('h1',{},'Collect wishes and memories from everyone who loves them.'),
-    h('p',{class:'lede'},'Create a book, share one link, and friends add their wishes, memories, photos and videos — no account needed for them. Everything lands in your private book, ready to export as a PDF or a web page.'),
+    h('h1',{},'Collect wishes and moments from everyone who loves them.'),
+    h('p',{class:'lede'},'Create a book, share one link, and friends add their wishes, moments, photos and videos — no account needed for them. Everything lands in your private book, ready to export as a PDF or a web page.'),
     h('div',{class:'seg'},h('button',{class:signup?'on':'',onclick:()=>landing('signup')},'New book'),h('button',{class:signup?'':'on',onclick:()=>landing('login')},'Log in')),
-    ...(signup?[...field('Who is the book for?',inp('forName','text','e.g. Grandma Rose')),...field('Occasion (optional)',inp('occasion','text','e.g. Her seventieth birthday')),...field('A note to your friends (optional)',f.intro)]:[]),
+    ...(signup?[...field('Who is the book for?',inp('forName','text','e.g. Grandma Rose')),...field('Occasion (optional)',inp('occasion','text','e.g. Her seventieth birthday')),...field('A note to your friends (optional)',f.intro),
+      ...field('Choose a look',picker(chosen,k=>{chosen=k;setTheme(k)}))]:[]),
     ...field('Your email',inp('email','email')),...field(signup?'Choose a password (8+ characters)':'Password',inp('password','password')),
     h('div',{class:'row'},go),err);
 }
 
 /* ---------- dashboard ---------- */
 function dashboard(me){
+  setTheme(me.theme);
   const link=location.origin+'/b/'+me.id;
-  const msg=`Add a wish or memory${me.forName?' for '+me.forName:''}, with photos or videos if you like: ${link}`;
+  const msg=`Add a wish or moment${me.forName?' for '+me.forName:''}, with photos or videos if you like: ${link}`;
   const box=h('input',{readonly:'',value:link,'aria-label':'Share link',onfocus:e=>e.target.select()});
   const copy=h('button',{class:'pri',onclick:async()=>{try{await navigator.clipboard.writeText(link)}catch{box.select();document.execCommand('copy')}copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy link',2000)}},'Copy link');
   const shareRow=h('div',{class:'row'},copy,
-    navigator.share?h('button',{onclick:()=>navigator.share({title:'Wishes & Memories',text:msg,url:link}).catch(()=>{})},'Share…'):'',
+    navigator.share?h('button',{onclick:()=>navigator.share({title:'Wishes and Moments',text:msg,url:link}).catch(()=>{})},'Share…'):'',
     h('a',{class:'btn',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent(msg)},'WhatsApp'),
-    h('a',{class:'btn',href:'mailto:?subject='+encodeURIComponent('Add a wish or memory'+(me.forName?' for '+me.forName:''))+'&body='+encodeURIComponent(msg)},'Email'));
+    h('a',{class:'btn',href:'mailto:?subject='+encodeURIComponent('Add a wish or moment'+(me.forName?' for '+me.forName:''))+'&body='+encodeURIComponent(msg)},'Email'));
   const exp=h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'});let open=false;
   const drawExp=()=>{exp.replaceChildren(h('button',{class:open?'pri':'',onclick:()=>{open=!open;drawExp()}},'Export '+(open?'▴':'▾')),
     ...(open&&me.memories.length?[exportBtn('PDF',s=>exportPdf(me,s)),exportBtn('HTML + files (.zip)',s=>exportZip(me,s))]:[]))};
   drawExp();
-  const list=me.memories.length?me.memories.map(mm=>card(mm,()=>{if(confirm('Remove this for good?'))api('/api/me/memories/'+mm.id,{method:'DELETE'}).then(home)})):[h('p',{class:'empty'},'Nothing here yet. Share your link and the first wish or memory will appear here.')];
+  const list=me.memories.length?me.memories.map(mm=>card(mm,()=>{if(confirm('Remove this for good?'))api('/api/me/memories/'+mm.id,{method:'DELETE'}).then(home)})):[h('p',{class:'empty'},'Nothing here yet. Share your link and the first wish or moment will appear here.')];
   show(h('nav',{},brand(),exp,h('button',{class:'ghost',onclick:async()=>{await post('/api/logout');home()}},'Log out')),
-    h('section',{class:'cover'},h('div',{class:'for'},'Wishes & memories for'),h('h1',{},me.forName),me.occasion?h('div',{class:'occ'},me.occasion):'',me.intro?h('p',{},me.intro):''),
-    h('div',{class:'panel'},h('h3',{},'Share your link'),h('p',{class:'muted',style:'margin:0'},'Anyone with this link can add a wish or memory. Only you can read the book.'),box,shareRow),
+    h('section',{class:'cover'},h('div',{class:'for'},'Wishes and moments for'),h('h1',{},me.forName),me.occasion?h('div',{class:'occ'},me.occasion):'',me.intro?h('p',{},me.intro):''),
+    h('div',{class:'panel'},h('h3',{},'Share your link'),h('p',{class:'muted',style:'margin:0'},'Anyone with this link can add a wish or moment. Only you can read the book.'),box,shareRow),
+    h('div',{class:'panel'},h('h3',{},'Choose a look'),h('p',{class:'muted',style:'margin:0'},'Friends see this look when they add to your book, and your exports use it too.'),
+      picker(me.theme,k=>{me.theme=k;setTheme(k);api('/api/me/theme',{method:'PUT',body:JSON.stringify({theme:k})}).catch(()=>{})})),
     h('h2',{},countText(me.memories.length)),...list);
 }
 function card(mm,onDelete){
@@ -152,10 +199,11 @@ function exportBtn(label,fn){
   return b;
 }
 
-/* ---------- the shared link: add a wish or memory ---------- */
+/* ---------- the shared link: add a wish or moment ---------- */
 async function contribute(slug){
   let book;try{book=await api('/api/book/'+slug)}catch(e){return show(h('p',{class:'empty'},e.message))}
-  const name=h('input',{type:'text'}),rel=h('input',{type:'text',placeholder:'e.g. Granddaughter, old friend'}),text=h('textarea',{placeholder:'Share a wish, a memory, a story, a few kind words…'});
+  setTheme(book.theme);
+  const name=h('input',{type:'text'}),rel=h('input',{type:'text',placeholder:'e.g. Granddaughter, old friend'}),text=h('textarea',{placeholder:'Share a wish, a moment, a story, a few kind words…'});
   const files=h('input',{type:'file',accept:'image/*,video/*',multiple:''});
   const msg=h('div',{class:'note'},'Only the book’s owner will see what you write.');
   const btn=h('button',{class:'pri',onclick:()=>{
@@ -166,14 +214,14 @@ async function contribute(slug){
     const x=new XMLHttpRequest();x.open('POST','/api/book/'+slug+'/memories');
     x.upload.onprogress=e=>{if(e.lengthComputable)msg.textContent='Sending… '+Math.round(e.loaded/e.total*100)+'%'};
     x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch{}
-      if(x.status===200)show(h('nav',{},brand()),h('div',{class:'thanks'},h('h1',{},'Thank you.'),h('p',{class:'lede',style:'margin:0 auto 24px'},'Your wish or memory is now in '+book.forName+'’s book.'),h('a',{class:'btn pri',href:location.href},'Add another')));
+      if(x.status===200)show(h('nav',{},brand()),h('div',{class:'thanks'},h('h1',{},'Thank you.'),h('p',{class:'lede',style:'margin:0 auto 24px'},'Your wish or moment is now in '+book.forName+'’s book.'),h('a',{class:'btn pri',href:location.href},'Add another')));
       else{msg.textContent=d.error||'Something went wrong.';btn.disabled=false}};
     x.onerror=()=>{msg.textContent='Network error. Please try again.';btn.disabled=false};
     x.send(fd);
   }},'Add to the book');
   show(h('nav',{},brand()),
-    h('section',{class:'cover'},h('div',{class:'for'},'Wishes & memories for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
-    ...field('Your name',name),...field('How you know them (optional)',rel),...field('Your wish or memory',text),
+    h('section',{class:'cover'},h('div',{class:'for'},'Wishes and moments for'),h('h1',{},book.forName),book.occasion?h('div',{class:'occ'},book.occasion):'',book.intro?h('p',{},book.intro):''),
+    ...field('Your name',name),...field('How you know them (optional)',rel),...field('Your wish or moment',text),
     ...field('Photos or videos (optional, up to 32 MB each)',files),h('div',{class:'row'},btn),msg);
 }
 
@@ -191,41 +239,68 @@ async function exportZip(me,say){
       const path='media/'+i+'.'+extOf(x);zip.file(path,await (await fetch(x.url)).blob());
       med+=x.kind==='video'?`<video src="${path}" controls playsinline></video>`:`<img src="${path}" alt="">`;
     }
-    body+=`<article>${med?`<div class="m">${med}</div>`:''}<p>${esc(mm.text)}</p><div class="who"><b>${esc(mm.name)}</b>${mm.relation?'<span>'+esc(mm.relation)+'</span>':''}</div></article>`;
+    body+=`<article class="entry">${med?`<div class="media">${med}</div>`:''}<div class="txt">${esc(mm.text)}</div><div class="who"><b>${esc(mm.name)}</b>${mm.relation?'<span>'+esc(mm.relation)+'</span>':''}</div></article>`;
   }
-  const css=`body{margin:0;background:#EEF1EC;color:#1F2B27;font:18px/1.75 Fraunces,Georgia,serif}main{max-width:680px;margin:0 auto;padding:40px 20px}header{text-align:center;padding:60px 20px;background:#E1E8E0;border-radius:26px;min-height:70vh;display:flex;flex-direction:column;justify-content:center;margin-bottom:40px;break-after:page;page-break-after:always}header small{font-style:italic;color:#5E6D66;font-size:19px}header .occ{color:#4F7466;font:600 16px system-ui,sans-serif}h1{font-weight:400;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.12;margin:.2em 0}article{background:#FAFBF8;border:1px solid #D3DBD2;border-radius:20px;padding:30px;margin-bottom:24px;min-height:50vh;break-after:page;page-break-after:always;break-inside:avoid}article:last-child{break-after:auto;page-break-after:auto}article p{white-space:pre-wrap;margin:0}.m{display:grid;gap:10px;margin-bottom:20px}.m img,.m video{width:100%;border-radius:12px}.who{display:flex;gap:10px;align-items:baseline;margin-top:20px;font:16px system-ui,sans-serif}.who span{color:#5E6D66;font-size:14px}@media print{body{background:#fff}header,article{min-height:0;border:0;border-radius:0}header{background:none;padding:3in 0}}`;
-  zip.file('index.html',`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(me.forName)} — Wishes &amp; Memories</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet"><style>${css}</style></head><body><main><header><small>Wishes &amp; memories for</small><h1>${esc(me.forName)}</h1><div class="occ">${esc(me.occasion||'')}</div></header>${body}</main></body></html>`);
-  say('Zipping…');save(await zip.generateAsync({type:'blob'}),'wishes-and-memories.zip');
+  const css=document.getElementById('base').textContent+document.getElementById('themes').textContent+
+   `.cover{min-height:70vh;display:flex;flex-direction:column;justify-content:center}.entry{min-height:55vh}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{.cover,.entry{min-height:0;break-after:page;page-break-after:always}.entry:last-child{break-after:auto;page-break-after:auto}}`;
+  const fonts=document.getElementById('fontlink').href;
+  zip.file('index.html',`<!DOCTYPE html><html lang="en" data-theme="${esc(me.theme||'sage')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(me.forName)} — Wishes and Moments</title><link href="${fonts}" rel="stylesheet"><style>${css}</style></head><body><div class="wrap"><section class="cover"><div class="for">Wishes and moments for</div><h1>${esc(me.forName)}</h1>${me.occasion?'<div class="occ">'+esc(me.occasion)+'</div>':''}</section>${body}</div></body></html>`);
+  say('Zipping…');save(await zip.generateAsync({type:'blob'}),'wishes-and-moments.zip');
 }
 
 function loadImg(url){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{
   const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);
   c.getContext('2d').drawImage(i,0,0,c.width,c.height);res({url:c.toDataURL('image/jpeg',.88),w:c.width,h:c.height})};i.onerror=rej;i.src=url})}
 
+const PAL={
+  sage:{paper:[250,251,248],cover:[225,232,224],cInk:[31,43,39],ink:[31,43,39],mute:[94,109,102],acc:[79,116,102],art:''},
+  pink:{paper:[255,251,252],cover:[250,222,229],cInk:[75,58,65],ink:[75,58,65],mute:[122,102,112],acc:[184,90,119],art:'soft'},
+  floral:{paper:[255,250,248],cover:[253,240,236],cInk:[74,61,64],ink:[74,61,64],mute:[108,90,95],acc:[88,122,88],art:'floral'},
+  gold:{paper:[247,246,242],cover:[116,116,108],cInk:[235,208,127],ink:[46,46,43],mute:[101,100,94],acc:[188,149,60],art:'stars'},
+};
+function star(d,cx,cy,r){
+  const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;p.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}
+  const rel=p.slice(1).map((q,i)=>[q[0]-p[i][0],q[1]-p[i][1]]);rel.push([p[0][0]-p[9][0],p[0][1]-p[9][1]]);
+  d.lines(rel,p[0][0],p[0][1],[1,1],'S',true);
+}
+function coverArt(d,p){
+  if(p.art==='stars'){d.setDrawColor(...p.cInk);d.setLineWidth(.012);
+    [[1.2,2.2,.3],[2.1,1.4,.18],[6.6,1.5,.32],[5.8,2.6,.2],[1,7.6,.28],[2.2,8.5,.17],[6.9,7.4,.3],[5.9,8.7,.18],[4.2,.9,.16],[3.2,9.2,.14],[7.2,4.8,.16],[.8,4.8,.15]].forEach(a=>star(d,...a));return}
+  if(!p.art)return;
+  try{d.setGState(new d.GState({opacity:.38}))}catch{}
+  const wash=p.art==='floral'?[[[241,170,162],1.7,2,1.6],[[247,205,188],1.4,6.9,3.4],[[241,178,172],1.8,2,8.4],[[247,205,188],1.3,6.8,8.7]]:[[[246,190,206],1.9,1.2,1.4],[[250,208,218],1.6,6.9,8.7],[[246,190,206],1.1,7,2.4]];
+  wash.forEach(([c,r,x,y])=>{d.setFillColor(...c);d.circle(x,y,r,'F')});
+  if(p.art==='floral'){d.setFillColor(143,174,139);d.ellipse(.25,5,.3,1.7,'F');d.ellipse(7.75,4.4,.3,1.9,'F')}
+  try{d.setGState(new d.GState({opacity:1}))}catch{}
+}
+
 async function exportPdf(me,say){
+  const p=PAL[me.theme]||PAL.sage;
   const d=new jspdf.jsPDF({unit:'in',format:[8,10]}),M=.9,TW=6.2,BOT=10-M;
-  const INK=[31,43,39],MUTE=[94,109,102],MOSS=[79,116,102];
-  d.setFont('times','normal');d.setTextColor(...MUTE);d.setFontSize(14);d.text('Wishes & memories for',4,3.7,{align:'center'});
-  d.setTextColor(...INK);d.setFontSize(34);const t=d.splitTextToSize(me.forName,TW);d.text(t,4,4.5,{align:'center'});
-  let cy=4.5+t.length*.5;
-  d.setDrawColor(...MOSS);d.setLineWidth(.015);d.line(3.6,cy,4.4,cy);
-  if(me.occasion){d.setTextColor(...MOSS);d.setFontSize(13);d.text(me.occasion,4,cy+.4,{align:'center'})}
+  const fill=c=>{d.setFillColor(...c);d.rect(0,0,8,10,'F')};
+  const page=()=>{d.addPage([8,10]);fill(p.paper)};
+  fill(p.cover);coverArt(d,p);
+  d.setFont('times','italic');d.setTextColor(...(p.art==='stars'?p.cInk:p.mute));d.setFontSize(15);d.text('Wishes and moments for',4,3.7,{align:'center'});
+  d.setFont('times','normal');d.setTextColor(...p.cInk);d.setFontSize(34);const t=d.splitTextToSize(me.forName,TW);d.text(t,4,4.5,{align:'center'});
+  const cy=4.5+t.length*.5,lc=p.art==='stars'?p.cInk:p.acc;
+  d.setDrawColor(...lc);d.setLineWidth(.015);d.line(3.6,cy,4.4,cy);
+  if(me.occasion){d.setTextColor(...lc);d.setFontSize(13);d.text(me.occasion,4,cy+.4,{align:'center'})}
   let n=0;
   for(const mm of me.memories){
-    d.addPage([8,10]);let y=M;say('Page '+(++n)+'…');
+    page();let y=M;say('Page '+(++n)+'…');
     for(const x of mm.media){
-      if(x.kind!=='image'){d.setFontSize(10);d.setTextColor(...MUTE);d.text('[A video was shared here — it is included in the HTML export]',M,y+.1);y+=.45;continue}
+      if(x.kind!=='image'){d.setFontSize(10);d.setTextColor(...p.mute);d.text('[A video was shared here — it is included in the HTML export]',M,y+.1);y+=.45;continue}
       const im=await loadImg(x.url);let w=TW,hh=w*im.h/im.w;if(hh>4){hh=4;w=hh*im.w/im.h}
-      if(y+hh>BOT){d.addPage([8,10]);y=M}
+      if(y+hh>BOT){page();y=M}
       d.addImage(im.url,'JPEG',M+(TW-w)/2,y,w,hh);y+=hh+.3;
     }
-    d.setTextColor(...INK);d.setFontSize(13);
-    for(const line of d.splitTextToSize(mm.text,TW)){if(y>BOT-.3){d.addPage([8,10]);y=M}d.text(line,M,y);y+=.25}
-    y+=.25;if(y>BOT){d.addPage([8,10]);y=M}
-    d.setFontSize(12);d.setTextColor(...INK);d.text(mm.name,M,y);
-    if(mm.relation){d.setFontSize(10);d.setTextColor(...MUTE);d.text(mm.relation,M,y+.22)}
+    d.setTextColor(...p.ink);d.setFontSize(13);
+    for(const line of d.splitTextToSize(mm.text,TW)){if(y>BOT-.3){page();y=M}d.text(line,M,y);y+=.25}
+    y+=.25;if(y>BOT){page();y=M}
+    d.setFontSize(12);d.setTextColor(...p.ink);d.text(mm.name,M,y);
+    if(mm.relation){d.setFontSize(10);d.setTextColor(...p.mute);d.text(mm.relation,M,y+.22)}
   }
-  say('Saving…');save(d.output('blob'),'wishes-and-memories.pdf');
+  say('Saving…');save(d.output('blob'),'wishes-and-moments.pdf');
 }
 </script>
 </body>
